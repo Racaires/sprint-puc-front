@@ -26,5 +26,3 @@ Pesquisar clientes
 Com a API rodando duplo clique no index.html ja executa o site diretamente no navegador.
 
 ## Comunicação com a API
-
-O

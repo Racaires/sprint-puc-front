@@ -3,116 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cadastro de clientes | BellFit</title>
-    <style>
-      body {
-        background-color: #055e1bbe;
-        color: #000000;
-      }
-
-      h1,
-      h2 {
-        color: #18243a;
-      }
-
-      form {
-        background-color: white;
-        padding: 24px;
-        border-radius: 12px;
-      }
-
-      input {
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        min-width: 0;
-      }
-
-      button {
-        background-color: #087f70;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        font-weight: bold;
-        padding: 14px;
-      }
-
-      button:hover {
-        background-color: #056457;
-      }
-
-      #lista-clientes {
-        list-style: none;
-        padding: 0;
-        display: grid;
-        gap: 12px;
-      }
-
-      #lista-clientes li {
-        background-color: white;
-        padding: 18px;
-        border-left: 5px solid #087f70;
-        border-radius: 8px;
-        overflow-wrap: anywhere;
-      }
-
-      @media (min-width: 640px) {
-        form {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        form button {
-          grid-column: 1 / -1;
-        }
-      }
-      body {
-        max-width: 36rem;
-        margin: 2rem auto;
-        padding: 0 1rem;
-        font:
-          1rem Arial,
-          sans-serif;
-      }
-      form,
-      label {
-        display: grid;
-        gap: 0.4rem;
-      }
-      form {
-        gap: 0.9rem;
-      }
-      input,
-      button {
-        padding: 0.6rem;
-        font: inherit;
-      }
-      button {
-        cursor: pointer;
-      }
-    </style>
+    <title>BellFit | Gestão de Academia</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
-    <h1>BellFit — Cadastro de clientes</h1>
+    <header>
+      <div class="marca">
+        <h1>BellFit<span>.</span></h1>
+        <p>Gestão de Academia</p>
+      </div>
 
-    <form id="cadastro">
-      <label>Nome completo <input name="nome_completo" required /></label>
-      <label>CPF <input name="cpf" inputmode="numeric" required /></label>
-      <label
-        >Data de Nascimento <input name="data_nascimento" type="date" required
-      /></label>
-      <label>Telefone <input name="telefone" type="tel" required /></label>
-      <label>E-mail <input name="email" type="email" required /></label>
-      <label>CEP <input name="cep" inputmode="numeric" required /></label>
-      <label>Estado (UF) <input name="uf" maxlength="2" required /></label>
-      <label>Cidade <input name="cidade" required /></label>
-      <label>Bairro <input name="bairro" required /></label>
-      <label>Rua ou Avenida <input name="logradouro" required /></label>
-      <label>Número <input name="numero" required /></label>
-      <label>Complemento (opcional) <input name="complemento" /></label>
-      <button type="submit">Cadastrar</button>
-    </form>
+      <div class="frase">Do Bairro para o Mundo!</div>
+    </header>
 
-    <p id="mensagem" role="status"></p>
-    <section>
+    <nav id="menu" aria-label="Menu principal">
+      <button type="button" aria-controls="painel-cadastro" aria-pressed="true">
+        Cadastrar Cliente
+      </button>
+
+      <button
+        type="button"
+        aria-controls="painel-pesquisa"
+        aria-pressed="false"
+      >
+        Pesquisar
+      </button>
+
+      <button type="button" aria-controls="painel-lista" aria-pressed="false">
+        Clientes
+      </button>
+    </nav>
+    <section id="painel-cadastro" class="painel">
+      <h2>Cadastrar cliente</h2>
+      <form id="cadastro">
+        <label>Nome completo <input name="nome_completo" required /></label>
+        <label>CPF <input name="cpf" inputmode="numeric" required /></label>
+        <label
+          >Data de Nascimento
+          <input name="data_nascimento" type="date" required
+        /></label>
+        <label>Telefone <input name="telefone" type="tel" required /></label>
+        <label>E-mail <input name="email" type="email" required /></label>
+        <label>CEP <input name="cep" inputmode="numeric" required /></label>
+        <label>Estado (UF) <input name="uf" maxlength="2" required /></label>
+        <label>Cidade <input name="cidade" required /></label>
+        <label>Bairro <input name="bairro" required /></label>
+        <label>Rua ou Avenida <input name="logradouro" required /></label>
+        <label>Número <input name="numero" required /></label>
+        <label>Complemento (opcional) <input name="complemento" /></label>
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <p id="mensagem" role="status"></p>
+    </section>
+    <section id="painel-pesquisa" class="painel" hidden>
       <h2>Pesquisar cliente</h2>
 
       <form id="buscar-cliente">
@@ -130,6 +75,33 @@
         <h3 id="nome-ficha"></h3>
 
         <p id="detalhes-ficha"></p>
+        <h3>Plano do cliente</h3>
+
+        <p id="resumo-plano"></p>
+
+        <form id="plano">
+          <label>
+            Plano
+            <select name="nome" required></select>
+          </label>
+
+          <label>
+            Valor total do período
+            <input name="valor" readonly />
+          </label>
+
+          <label>
+            Vencimento
+            <input name="fim" type="date" readonly />
+          </label>
+
+          <label>
+            Tem personal?
+            <input name="personal" type="checkbox" />
+          </label>
+
+          <button type="submit">Salvar plano</button>
+        </form>
 
         <form id="editar-telefone">
           <label>
@@ -141,172 +113,10 @@
         </form>
       </div>
     </section>
-    <section>
-      <h2>Clientes Cadastrados</h2>
-
+    <section id="painel-lista" class="painel" hidden>
+      <h2>Clientes cadastrados</h2>
       <p id="status-lista" role="status"></p>
-
       <ul id="lista-clientes"></ul>
     </section>
-
-    <script>
-      const formulario = document.querySelector("#cadastro");
-      const mensagem = document.querySelector("#mensagem");
-      const botao = formulario.querySelector("button");
-      const lista = document.querySelector("#lista-clientes");
-      const statusLista = document.querySelector("#status-lista");
-
-      async function carregarClientes() {
-        statusLista.textContent = "Consultando clientes...";
-
-        try {
-          const resposta = await fetch("http://127.0.0.1:5000/clientes");
-
-          if (!resposta.ok) {
-            throw new Error("Erro na consulta");
-          }
-
-          const clientes = await resposta.json();
-
-          lista.replaceChildren();
-
-          for (const cliente of clientes) {
-            const item = document.createElement("li");
-            const nome = document.createElement("strong");
-
-            nome.textContent = cliente.nome_completo;
-
-            item.append(
-              "#" + cliente.id + " — ",
-              nome,
-              document.createElement("br"),
-              cliente.email,
-              document.createElement("br"),
-              cliente.telefone,
-            );
-
-            lista.append(item);
-          }
-
-          statusLista.textContent = "Total de clientes: " + clientes.length;
-        } catch {
-          statusLista.textContent =
-            "Falha ao atualizar a lista. Confira se o Flask está rodando.";
-        }
-      }
-
-      carregarClientes();
-
-      formulario.addEventListener("submit", async (evento) => {
-        evento.preventDefault();
-        const cliente = Object.fromEntries(new FormData(formulario));
-        botao.disabled = true;
-        mensagem.textContent = "Salvando cadastro...";
-
-        try {
-          const resposta = await fetch("http://127.0.0.1:5000/clientes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(cliente),
-          });
-
-          const dados = await resposta.json().catch(() => ({}));
-          if (!resposta.ok) {
-            mensagem.textContent =
-              dados.erro || `Erro ${resposta.status} ao cadastrar.`;
-            return;
-          }
-
-          mensagem.textContent = `Cadastro concluído! ${dados.nome_completo} recebeu o ID ${dados.id}.`;
-          formulario.reset();
-          await carregarClientes();
-        } catch {
-          mensagem.textContent =
-            "Falha ao conectar com a API. Confira se o Flask está rodando.";
-        } finally {
-          botao.disabled = false;
-        }
-      });
-      const urlClientes = "http://127.0.0.1:5000/clientes";
-      const busca = document.querySelector("#buscar-cliente");
-      const ficha = document.querySelector("#ficha");
-      const edicao = document.querySelector("#editar-telefone");
-      const telefone = document.querySelector("#novo-telefone");
-      const aviso = document.querySelector("#aviso-busca");
-      const botaoBusca = busca.querySelector("button");
-      const botaoSalvar = edicao.querySelector("button");
-
-      busca.addEventListener("submit", async (evento) => {
-        evento.preventDefault();
-
-        const id = document.querySelector("#busca-id").value;
-
-        ficha.hidden = true;
-        botaoBusca.disabled = true;
-        aviso.textContent = "Buscando...";
-
-        try {
-          const resposta = await fetch(urlClientes + "/" + id);
-          const cliente = await resposta.json();
-
-          if (!resposta.ok) {
-            aviso.textContent = cliente.erro;
-            return;
-          }
-
-          ficha.dataset.id = cliente.id;
-
-          document.querySelector("#nome-ficha").textContent =
-            `#${cliente.id} - ${cliente.nome_completo}`;
-
-          document.querySelector("#detalhes-ficha").textContent =
-            `${cliente.email} | ${cliente.bairro}, ${cliente.cidade}/${cliente.uf} | Cadastro em ${cliente.data_cadastro}`;
-
-          telefone.value = cliente.telefone;
-          ficha.hidden = false;
-          aviso.textContent = "";
-        } catch {
-          aviso.textContent = "Falha ao consultar a API.";
-        } finally {
-          botaoBusca.disabled = false;
-        }
-      });
-      edicao.addEventListener("submit", async (evento) => {
-        evento.preventDefault();
-
-        botaoBusca.disabled = true;
-        botaoSalvar.disabled = true;
-        aviso.textContent = "Salvando...";
-
-        try {
-          const resposta = await fetch(
-            `${urlClientes}/${ficha.dataset.id}/telefone`,
-            {
-              method: "PATCH",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                telefone: telefone.value,
-              }),
-            },
-          );
-
-          const dados = await resposta.json();
-
-          aviso.textContent = dados.erro || dados.mensagem;
-
-          if (resposta.ok) {
-            ficha.hidden = true;
-            await carregarClientes();
-          }
-        } catch {
-          aviso.textContent = "Falha ao salvar o telefone.";
-        } finally {
-          botaoBusca.disabled = false;
-          botaoSalvar.disabled = false;
-        }
-      });
-    </script>
   </body>
 </html>

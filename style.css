@@ -1,0 +1,273 @@
+body {
+  background-color: #eef3f0;
+  color: #000000;
+  max-width: 950px;
+  font-family: Arial, sans-serif;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  color: #18243a;
+}
+
+form {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+input {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+button {
+  background-color: #087f70;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  padding: 14px;
+}
+
+button:hover {
+  background-color: #056457;
+}
+
+#lista-clientes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+#lista-clientes li {
+  background-color: white;
+  padding: 18px;
+  border-left: 5px solid #087f70;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  form button {
+    grid-column: 1 / -1;
+  }
+}
+form,
+label {
+  display: grid;
+  gap: 0.4rem;
+}
+form {
+  gap: 0.9rem;
+}
+input,
+button {
+  padding: 0.6rem;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 140px;
+  box-sizing: border-box;
+
+  padding: 30px 40px;
+  margin-bottom: 20px;
+  border-radius: 16px;
+
+  background-color: #003829;
+
+  background-image:
+    linear-gradient(90deg, #003829 58%, transparent 80%),
+    url("./imagens/hallter.png");
+
+  background-size:
+    100% 100%,
+    47% auto;
+  background-position:
+    center,
+    right center;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+
+header h1 {
+  color: white;
+  font-size: 38px;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+header h1 span {
+  color: #83d4ae;
+}
+
+header p {
+  color: #b5d8ca;
+  font-size: 14px;
+  margin: 8px 0 0;
+}
+
+.frase {
+  background-color: #003829cc;
+  color: #8ddbb7;
+  border: 1px solid #23634e;
+  border-radius: 30px;
+  padding: 12px 18px;
+  font-size: 13px;
+  margin-right: 16%;
+}
+
+#menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#menu button {
+  flex: 1;
+  background-color: white;
+  color: #123e32;
+  border: 1px solid #cbded5;
+  padding: 16px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+#menu button:hover {
+  background-color: #d5e8df;
+}
+
+#menu button[aria-pressed="true"] {
+  background-color: #087f60;
+  color: white;
+  border-color: #087f60;
+}
+
+.painel {
+  background-color: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #0000000d;
+}
+
+.painel h2 {
+  margin-top: 0;
+}
+
+input:focus {
+  outline: 2px solid #087f60;
+  border-color: transparent;
+}
+
+#lista-clientes li {
+  background-color: #f2f7f4;
+}
+@media (max-width: 760px) {
+  .frase {
+    display: none;
+  }
+
+  header {
+    padding: 24px;
+    min-height: 120px;
+    background-size:
+      100% 100%,
+      280px auto;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+}
+select {
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: white;
+  font: inherit;
+  min-width: 0;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: 2px solid #087f60;
+}
+
+input[readonly] {
+  background-color: #eef3f0;
+  color: #123e32;
+  font-weight: bold;
+}
+
+#resumo-plano {
+  background-color: #e5f5ed;
+  color: #123e32;
+  padding: 16px;
+  border-left: 5px solid #087f60;
+  border-radius: 8px;
+  font-weight: bold;
+}
+#lista-clientes li {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  background-color: #f5f9f7;
+  border-radius: 12px;
+  border-left: 6px solid #087f60;
+  transition: 0.2s;
+}
+
+#lista-clientes li:hover {
+  background-color: #eaf4ef;
+  box-shadow: 0 4px 12px #00000012;
+}
+
+#lista-clientes strong {
+  font-size: 19px;
+  color: #123e32;
+  margin-bottom: 5px;
+}
+
+#lista-clientes li div {
+  color: #475569;
+  font-size: 15px;
+}
+
+#lista-clientes button {
+  justify-self: start;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#lista-clientes li[data-status="Vencido"] {
+  border-left-color: #dc2626;
+  background-color: #fff1f2;
+}
+
+#lista-clientes li[data-status="Vence hoje"] {
+  border-left-color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+#lista-clientes li[data-status="Sem plano"] {
+  border-left-color: #64748b;
+  background-color: #f1f5f9;
+}
